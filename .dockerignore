@@ -20,6 +20,7 @@ coverage.*
 CHANGELOG.md
 CLAUDE.md
 AGENTS.md
+CLAUDE.local.md
 README.md
 LICENSE
 Makefile
