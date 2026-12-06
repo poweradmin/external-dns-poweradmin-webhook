@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.6](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.5...v2.0.6) (2026-12-06)
+
+
+### Dependency Updates
+
+* bump distroless/static-debian13 from `aafe993` to `8ce6dd8` ([#222](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/222)) ([85a66eb](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/85a66eba486c005fda7d59e9a85947989302d92a))
+* bump the go-modules group with 16 updates ([#226](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/226)) ([243366a](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/243366a53452fd8851e604a2a8b3fadf29d83cfd))
+* bump the go-modules group with 4 updates ([#223](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/223)) ([43f4c63](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/43f4c6340bd1c5cae206e84dd26223e702b98aef))
+
 ## [2.0.5](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.4...v2.0.5) (2026-11-20)
 
 
