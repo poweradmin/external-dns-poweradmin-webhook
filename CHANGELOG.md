@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.7](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.6...v2.0.7) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update Go to 1.27.5 for security fixes ([#233](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/233)) ([c101814](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/c10181472cda439a965335b01f688d8ef29aa6c0))
+
+
+### Dependency Updates
+
+* bump the go-modules group across 1 directory with 30 updates ([#232](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/232)) ([5f29a7a](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/5f29a7a9133e9a13bc900def3cefdebe4c0bc2ee))
+
 ## [2.0.6](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.5...v2.0.6) (2026-12-06)
 
 
