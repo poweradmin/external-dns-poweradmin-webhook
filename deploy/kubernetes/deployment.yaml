@@ -67,12 +67,15 @@ spec:
       containers:
         # External DNS container
         - name: external-dns
-          image: registry.k8s.io/external-dns/external-dns:v0.20.0
+          image: registry.k8s.io/external-dns/external-dns:v0.24.0
           args:
             - --source=service
             - --source=ingress
             - --provider=webhook
             - --webhook-provider-url=http://localhost:8888
+            - --policy=sync
+            # Also accept the external-dns.alpha.kubernetes.io/ prefix used before v0.22
+            - --enable-legacy-annotation-prefix
             - --log-level=info
           securityContext:
             allowPrivilegeEscalation: false
