@@ -203,6 +203,22 @@ kubectl create secret generic poweradmin-credentials \
 kubectl apply -f deploy/kubernetes/deployment.yaml
 ```
 
+### Upgrading ExternalDNS to v0.22 or later
+
+ExternalDNS v0.22.0 (Helm chart 1.22.0) made two breaking changes:
+
+- `--policy` (`policy` in the Helm values) is now required. The examples here use `sync`, which also deletes records; use `upsert-only` to never delete.
+- The default annotation prefix changed from `external-dns.alpha.kubernetes.io/` to `external-dns.kubernetes.io/`. Annotations with the old prefix are ignored by default, and with `sync` their records can be deleted.
+
+To keep using the old annotations, let ExternalDNS v0.23.0 or later read both prefixes. The manifest in `deploy/kubernetes` already does this. With Helm, add:
+
+```yaml
+extraArgs:
+  - --enable-legacy-annotation-prefix
+```
+
+v0.22.0 does not have that flag. There, set `--annotation-prefix=external-dns.alpha.kubernetes.io/` instead, which reads only the old prefix.
+
 ### Local Testing
 
 ```bash
