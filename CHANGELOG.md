@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.8](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.7...v2.0.8) (2026-12-25)
+
+
+### Dependency Updates
+
+* update indirect Go modules ([#239](https://github.com/poweradmin/external-dns-poweradmin-webhook/issues/239)) ([5a80f45](https://github.com/poweradmin/external-dns-poweradmin-webhook/commit/5a80f4580e9134e7e708f2e066d4571784726cba))
+
 ## [2.0.7](https://github.com/poweradmin/external-dns-poweradmin-webhook/compare/v2.0.6...v2.0.7) (2026-12-24)
 
 
