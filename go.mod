@@ -19,22 +19,22 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
-	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-	github.com/go-openapi/swag/pools v0.30.1 // indirect
-	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
+	github.com/go-openapi/swag/jsonutils v0.31.0 // indirect
+	github.com/go-openapi/swag/pools v0.31.0 // indirect
+	github.com/go-openapi/swag/typeutils v0.31.0 // indirect
 	github.com/google/gnostic-models v0.7.3 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/miekg/dns v1.1.74 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/onsi/ginkgo/v2 v2.38.0 // indirect
-	github.com/onsi/gomega v1.45.0 // indirect
-	github.com/openshift/api v0.0.0-20261120191000-0e5fe796a10f // indirect
-	github.com/openshift/client-go v0.0.0-20261117110410-e591d492769c // indirect
-	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/onsi/ginkgo/v2 v2.40.2 // indirect
+	github.com/onsi/gomega v1.47.4 // indirect
+	github.com/openshift/api v0.0.0-20261222181903-40a487067b99 // indirect
+	github.com/openshift/client-go v0.0.0-20261218164314-e5b10d028de2 // indirect
+	github.com/pandatix/go-abnf v0.6.0 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.74.0 // indirect
+	github.com/prometheus/common v0.75.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
 	github.com/stretchr/objx v0.9.0 // indirect
@@ -57,10 +57,10 @@ require (
 	k8s.io/apimachinery v0.38.0 // indirect
 	k8s.io/client-go v0.38.0 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
-	k8s.io/kube-openapi v0.0.0-20261014044854-ca3452a79603 // indirect
-	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
+	k8s.io/kube-openapi v0.0.0-20261124193638-7c5f465a2be7 // indirect
+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd // indirect
 	sigs.k8s.io/controller-runtime v0.25.3 // indirect
-	sigs.k8s.io/gateway-api v1.7.0 // indirect
+	sigs.k8s.io/gateway-api v1.7.1 // indirect
 	sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v7 v7.0.1 // indirect
