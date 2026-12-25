@@ -64,36 +64,13 @@ spec:
         fsGroup: 20000
         seccompProfile:
           type: RuntimeDefault
-      containers:
-        # External DNS container
-        - name: external-dns
-          image: registry.k8s.io/external-dns/external-dns:v0.24.0
-          args:
-            - --source=service
-            - --source=ingress
-            - --provider=webhook
-            - --webhook-provider-url=http://localhost:8888
-            - --policy=sync
-            # Also accept the external-dns.alpha.kubernetes.io/ prefix used before v0.22
-            - --enable-legacy-annotation-prefix
-            - --log-level=info
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          resources:
-            requests:
-              memory: "64Mi"
-              cpu: "50m"
-            limits:
-              memory: "128Mi"
-              cpu: "100m"
-
-        # PowerAdmin webhook sidecar
+      initContainers:
+        # PowerAdmin webhook, a native sidecar (Kubernetes 1.29+): external-dns
+        # exits if the webhook is not listening, so it starts after the startupProbe
         - name: poweradmin-webhook
           # Pin to a release tag (e.g. :v2.0.4) for reproducible rollouts
           image: poweradmin/external-dns-poweradmin-webhook:latest
+          restartPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -124,6 +101,12 @@ spec:
               value: "info"
             - name: DRY_RUN
               value: "false"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 1
+            failureThreshold: 30
           livenessProbe:
             httpGet:
               path: /healthz
@@ -146,6 +129,33 @@ spec:
             limits:
               memory: "64Mi"
               cpu: "50m"
+
+      containers:
+        # External DNS container
+        - name: external-dns
+          image: registry.k8s.io/external-dns/external-dns:v0.24.0
+          args:
+            - --source=service
+            - --source=ingress
+            - --provider=webhook
+            - --webhook-provider-url=http://localhost:8888
+            - --policy=sync
+            # Also accept the external-dns.alpha.kubernetes.io/ prefix used before v0.22
+            # Temporary: external-dns will remove this flag, so migrate the annotations
+            - --enable-legacy-annotation-prefix
+            - --log-level=info
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
 ---
 apiVersion: v1
 kind: Service

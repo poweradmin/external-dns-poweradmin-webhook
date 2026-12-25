@@ -183,7 +183,7 @@ helm install external-dns-poweradmin external-dns/external-dns \
 
 ### Kubernetes (manual)
 
-Alternatively, you can deploy using raw manifests. The webhook runs as a sidecar container alongside ExternalDNS.
+Alternatively, you can deploy using raw manifests. The webhook runs as a sidecar container alongside ExternalDNS, using native sidecar support, which needs Kubernetes 1.29 or later.
 
 1. Create a namespace:
 ```bash
@@ -216,6 +216,8 @@ To keep using the old annotations, let ExternalDNS v0.23.0 or later read both pr
 extraArgs:
   - --enable-legacy-annotation-prefix
 ```
+
+This flag is a migration aid that ExternalDNS plans to remove in a future release, so move your annotations to `external-dns.kubernetes.io/` when you can.
 
 v0.22.0 does not have that flag. There, set `--annotation-prefix=external-dns.alpha.kubernetes.io/` instead, which reads only the old prefix.
 
