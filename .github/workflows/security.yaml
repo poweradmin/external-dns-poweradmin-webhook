@@ -10,6 +10,7 @@ on:
     branches: [main]
   schedule:
     - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,8 +20,8 @@ jobs:
     name: CodeQL
     runs-on: ubuntu-latest
     # The full security-and-quality suite costs ~1m40s per run and rarely
-    # changes verdict between commits, so it runs on the weekly schedule only.
-    if: github.event_name == 'schedule'
+    # changes verdict between commits, so it runs weekly or on demand.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
       security-events: write
       actions: read
@@ -63,8 +64,8 @@ jobs:
     name: Trivy
     runs-on: ubuntu-latest
     # The image scan rebuilds the container on every run, which dominates PR
-    # wall clock, so the scans run on the weekly schedule only.
-    if: github.event_name == 'schedule'
+    # wall clock, so the scans run weekly or on demand.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
       security-events: write
       contents: read
